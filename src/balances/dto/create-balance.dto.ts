@@ -1,4 +1,4 @@
-import { IsString, IsNumber, IsPositive, IsNotEmpty } from 'class-validator';
+import { IsString, IsNumber, Min, IsNotEmpty } from 'class-validator';
 
 export class CreateBalanceDto {
   @IsString()
@@ -10,6 +10,6 @@ export class CreateBalanceDto {
   locationId: string;
 
   @IsNumber()
-  @IsPositive()
+  @Min(0)
   amount: number;
 }
